@@ -1,0 +1,15 @@
+<div class="callback-page">
+  <div class="callback-card">
+    <div *ngIf="loading">
+      <div class="spinner"></div>
+      <h2>Signing you in...</h2>
+      <p>Completing authorization and creating your session.</p>
+    </div>
+
+    <div *ngIf="!loading && errorMessage">
+      <h2>Authentication failed</h2>
+      <p class="error">{{ errorMessage }}</p>
+      <a routerLink="/login">Return to login</a>
+    </div>
+  </div>
+</div>

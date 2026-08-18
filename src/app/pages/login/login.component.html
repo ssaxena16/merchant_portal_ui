@@ -1,0 +1,40 @@
+<div class="login-page">
+  <div class="login-card">
+    <div class="logo">MP</div>
+
+    <h1>Merchant Portal</h1>
+    <p class="subtitle">Sign in to continue</p>
+
+    <form (ngSubmit)="login()">
+      <label for="username">Username</label>
+      <input
+        id="username"
+        name="username"
+        type="text"
+        [(ngModel)]="username"
+        autocomplete="username"
+        placeholder="Enter username"
+        [disabled]="loading"
+      />
+
+      <label for="password">Password</label>
+      <input
+        id="password"
+        name="password"
+        type="password"
+        [(ngModel)]="password"
+        autocomplete="current-password"
+        placeholder="Enter password"
+        [disabled]="loading"
+      />
+
+      <div class="error" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Authenticating...' : 'Login' }}
+      </button>
+    </form>
+  </div>
+</div>
